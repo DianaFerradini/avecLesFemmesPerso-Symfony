@@ -12,7 +12,7 @@ final readonly class GroupementListExerciceDto {
     public ?ExerciceEncoursDto $exerciceEncours;
     public int $nbrExercices;
 
-    private function __construct(int $id, string $nom, string $tel, string $adresse, ?ExerciceEncoursDto $exerciceEncours, int $nbrExercices = 0) {
+    private function __construct(int $id, string $nom, string $tel, string $adresse, ?ExerciceEncoursDto $exerciceEncours, int $nbrExercices) {
         $this->id = $id;
         $this->nom = $nom;
         $this->tel = $tel;

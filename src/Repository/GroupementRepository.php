@@ -17,7 +17,9 @@ class GroupementRepository extends ServiceEntityRepository
         parent::__construct($registry, Groupement::class);
     }
 
-    //Renvoie tous les groupements, avec l'exercice en groupe de chaque groupement (s'il y en a) et le nombre d'exercices 
+    //Renvoie tous les groupements, avec l'exercice en cours de chaque groupement (s'il y en a) et le nombre d'exercices 
+    // une ligne du array retourné (exemple) :
+    // 0 => [ 0 => Groupement « GIE Bokk Ziguinchor »,    'nbrExercices' => 0 ],
     public function findAllGroupementsWithExerciceEncoursAndNbrExercices(): array {
         return $this->createQueryBuilder('g')
                     ->leftJoin('g.exercices', 'e', 'WITH', 'e.statut = :statut')
