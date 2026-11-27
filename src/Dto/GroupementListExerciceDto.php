@@ -2,7 +2,6 @@
 
 namespace App\Dto;
 
-use App\Entity\Exercice;
 use App\Entity\Groupement;
 
 final readonly class GroupementListExerciceDto {
@@ -14,7 +13,7 @@ final readonly class GroupementListExerciceDto {
     public int $nbrExercices;
 
     private function __construct(int $id, string $nom, string $tel, string $adresse, ExerciceEncoursDto $exerciceEncours, int $nbrExercices = 0) {
-        $this->id - $id;
+        $this->id = $id;
         $this->nom = $nom;
         $this->tel = $tel;
         $this->adresse = $adresse;
@@ -22,7 +21,7 @@ final readonly class GroupementListExerciceDto {
         $this->nbrExercices = $nbrExercices;
     }
 
-    public static function fromtEntity(Groupement $groupement, ExerciceEncoursDto $exerciceEncours):self {
+    public static function fromEntity(Groupement $groupement, ExerciceEncoursDto $exerciceEncours):self {
         return new self(
                         $groupement->getId(),
                         $groupement->getNom(),
