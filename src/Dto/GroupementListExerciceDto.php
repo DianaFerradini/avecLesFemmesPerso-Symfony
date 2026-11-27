@@ -9,10 +9,10 @@ final readonly class GroupementListExerciceDto {
     public string $nom;
     public string $tel;
     public string $adresse;
-    public ExerciceEncoursDto $exerciceEncours;
+    public ?ExerciceEncoursDto $exerciceEncours;
     public int $nbrExercices;
 
-    private function __construct(int $id, string $nom, string $tel, string $adresse, ExerciceEncoursDto $exerciceEncours, int $nbrExercices = 0) {
+    private function __construct(int $id, string $nom, string $tel, string $adresse, ?ExerciceEncoursDto $exerciceEncours, int $nbrExercices = 0) {
         $this->id = $id;
         $this->nom = $nom;
         $this->tel = $tel;
@@ -21,14 +21,14 @@ final readonly class GroupementListExerciceDto {
         $this->nbrExercices = $nbrExercices;
     }
 
-    public static function fromEntity(Groupement $groupement, ExerciceEncoursDto $exerciceEncours):self {
+    public static function fromEntity(Groupement $groupement, ?ExerciceEncoursDto $exerciceEncours, int $nbrExercices):self {
         return new self(
                         $groupement->getId(),
                         $groupement->getNom(),
                         $groupement->getTel(),
                         $groupement->getAdresse(),
                         $exerciceEncours,
-                        $groupement->getExercices()->count()
+                        $nbrExercices
                     );
     }
 }
