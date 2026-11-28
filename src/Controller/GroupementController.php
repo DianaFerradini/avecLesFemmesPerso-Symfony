@@ -9,12 +9,11 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class GroupementController extends AbstractController
 {
+        public function __construct(private readonly GroupementExerciceService $service) {
+
+        }
+
     #[Route('/groupement', name: 'app_groupement')]
-
-    private function __construct(private readonly GroupementExerciceService $service) {
-
-    }
-
     public function index(): Response
     {
         $groupements = $this->service->getGroupementList();
