@@ -1,20 +1,42 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello GroupementController!{% endblock %}
+{% block title %}Groupements{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+    <main class="contenu">
+        <!-- En tête -->
+        <div class="tete-page">
+            <div>
+                <h1>Groupements</h1>
+                <p class="sous-titre">groupements|lenght groupements suivis</p>
+            </div>
+            <a href="#" class="bouton">Nouveau groupement</a>
+        </div>
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
-
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/dev/Symfony/avecLesFemmesPerso/src/Controller/GroupementController.php</code></li>
-        <li>Your template at <code>C:/dev/Symfony/avecLesFemmesPerso/templates/groupement/index.html.twig</code></li>
-    </ul>
-</div>
+        <!-- Tableau des groupements  -->
+        <section class="panneau" aria-labelledby="titre-liste">
+            <h2 id="titre-liste" class="visuellement-cache">Liste des groupements</h2>
+            <div class="defilement">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Groupement</th>
+                            <th scope="col">Téléphone</th>
+                            <th scope="col">Exercice en cours</th>
+                            <th scope="col" class="nombre">Exercices</th>
+                            <th scope="col"><span class="visuellement-cache">Actions</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for groupement in groupements %}
+                            <tr>
+                                
+                            </tr>
+                        {% else %}
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
 {% endblock %}
