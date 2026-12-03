@@ -29,10 +29,28 @@
                     </thead>
                     <tbody>
                         {% for groupement in groupements %}
-                            <tr>
-                                
-                            </tr>
+                            <td>
+                                <a href="#" class="nom-groupement">{{ groupement.nom }}</a>
+                                <span class="discret">{{ groupement.adresse }}</span>
+                            </td>
+                            <td>
+                                {{ groupement.tel }}
+                            </td>
+                            <td>
+                                {% if groupement.exerciceEncours %}
+                                    <span class="statut statut--en_cours">{{ groupement.exerciceEncours.statut }}</span>
+                                    <span class="discret">depuis le {{ groupement.exerciceEncours.debutAt|format_date('long') }}</span>
+                                {% else %}
+                                    <span class="discret">Aucun exercice en cours</span>
+                                {% endif %}
+                            </td>
+                            <td class="nombre">
+                                {{ groupement.nbrExercices }}
+                            </td>
                         {% else %}
+                            <td colspan="4">
+                                Aucun groupement
+                            </td>
                         {% endfor %}
                     </tbody>
                 </table>
