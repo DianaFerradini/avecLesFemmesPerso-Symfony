@@ -4,16 +4,16 @@
 
 {% block body %}
     <main class="contenu">
-        <!-- En tête -->
+        {# En tête #}
         <div class="tete-page">
             <div>
                 <h1>Groupements</h1>
-                <p class="sous-titre">groupements|lenght groupements suivis</p>
+                <p class="sous-titre">{{ groupements|length }} groupements suivis</p>
             </div>
             <a href="#" class="bouton">Nouveau groupement</a>
         </div>
 
-        <!-- Tableau des groupements  -->
+        {# Tableau des groupements #}
         <section class="panneau" aria-labelledby="titre-liste">
             <h2 id="titre-liste" class="visuellement-cache">Liste des groupements</h2>
             <div class="defilement">
@@ -24,33 +24,37 @@
                             <th scope="col">Téléphone</th>
                             <th scope="col">Exercice en cours</th>
                             <th scope="col" class="nombre">Exercices</th>
-                            <th scope="col"><span class="visuellement-cache">Actions</span></th>
+                            {# <th scope="col"><span class="visuellement-cache">Actions</span></th> #}
                         </tr>
                     </thead>
                     <tbody>
                         {% for groupement in groupements %}
-                            <td>
-                                <a href="#" class="nom-groupement">{{ groupement.nom }}</a>
-                                <span class="discret">{{ groupement.adresse }}</span>
-                            </td>
-                            <td>
-                                {{ groupement.tel }}
-                            </td>
-                            <td>
-                                {% if groupement.exerciceEncours %}
-                                    <span class="statut statut--en_cours">{{ groupement.exerciceEncours.statut }}</span>
-                                    <span class="discret">depuis le {{ groupement.exerciceEncours.debutAt|format_date('long') }}</span>
-                                {% else %}
-                                    <span class="discret">Aucun exercice en cours</span>
-                                {% endif %}
-                            </td>
-                            <td class="nombre">
-                                {{ groupement.nbrExercices }}
-                            </td>
+                            <tr>
+                                <td>
+                                    <a href="#" class="nom-groupement">{{ groupement.nom }}</a>
+                                    <span class="discret">{{ groupement.adresse }}</span>
+                                </td>
+                                <td>
+                                    {{ groupement.tel }}
+                                </td>
+                                <td>
+                                    {% if groupement.exerciceEncours %}
+                                        <span class="statut statut--en_cours">{{ groupement.exerciceEncours.statut }}</span>
+                                        <span class="discret">depuis le {{ groupement.exerciceEncours.debutAt|format_date('long') }}</span>
+                                    {% else %}
+                                        <span class="discret">Aucun exercice en cours</span>
+                                    {% endif %}
+                                </td>
+                                <td class="nombre">
+                                    {{ groupement.nbrExercices }}
+                                </td>
+                            </tr>
                         {% else %}
-                            <td colspan="4">
-                                Aucun groupement
-                            </td>
+                            <tr>
+                                <td colspan="4">
+                                    Aucun groupement
+                                </td>
+                            </tr>
                         {% endfor %}
                     </tbody>
                 </table>
